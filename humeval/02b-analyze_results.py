@@ -264,8 +264,8 @@ for langs, data_local in data.items():
 
         rank_bottom = model_i
         # find the rank of the last model that is not significantly worse than the current model
-        for rank_bottom in range(model_i, len(data_models_flat)-1):
-            if is_significantly_better(
+        for rank_bottom in range(model_i, len(data_models_flat)):
+            if rank_bottom < len(data_models_flat) - 1 and is_significantly_better(
                 tuple(data_models_flat[model_i][1]),
                 tuple(data_models_flat[rank_bottom+1][1]),
             ):
@@ -357,8 +357,8 @@ for langs, data_local in data.items():
                     break
 
             rank_bottom = model_i
-            for rank_bottom in range(model_i, len(data_models_flat_constrained)-1):
-                if is_significantly_better(
+            for rank_bottom in range(model_i, len(data_models_flat_constrained)):
+                if rank_bottom < len(data_models_flat_constrained) - 1 and is_significantly_better(
                     tuple(data_models_flat_constrained[model_i][1]),
                     tuple(data_models_flat_constrained[rank_bottom+1][1]),
                 ):
